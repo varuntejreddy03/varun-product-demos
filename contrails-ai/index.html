@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contrails AI - Deepfake Risk-Report Widget | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#7c3aed;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#7c3aed}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#7c3aed;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #7c3aed;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#7c3aed}
+</style></head><body><div class="wrap">
+<span class="badge">Built for Contrails AI</span>
+<h1>Deepfake Risk-Report Widget</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your use-cases page explains deepfake detection but has no CTA, no pricing, no API docs entry and no way to try the product. A bank or media buyer who is convinced has nowhere to click.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="media">Media type</label><select id="media"><option>Video call recording</option><option>Voice note / audio</option><option>Profile photo</option><option>Document image</option></select>
+<label for="sector">Your sector</label><select id="sector"><option>Banking / KYC</option><option>Media &amp; news</option><option>Hiring / interviews</option><option>Social platform</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>An upload-and-check demo is the fastest proof for a detection product: one sample report converts better than any feature list, and each check is a qualified lead.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+function render(v){
+ const signals={"Video call recording":["Lip-sync vs audio mismatch: 0.82","Blink-rate anomaly: flagged","Compression artefacts inconsistent with camera source"],
+ "Voice note / audio":["Prosody flatness score: 0.77","Background noise floor: synthetic","Breath pattern: absent"],
+ "Profile photo":["GAN fingerprint detected","Ear asymmetry flagged","Background warping near hairline"],
+ "Document image":["Font rendering inconsistency","Photo region resampling detected","Metadata stripped / re-encoded"]}[v.media];
+ return `<h3>Sample risk report - ${v.media} (${v.sector})</h3>
+ <div class="card"><b>Manipulation risk: HIGH (illustrative score 84/100)</b><ul>${signals.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+ <p><b>For ${v.sector}:</b> route high-risk items to manual review, auto-clear low-risk, and log every decision for audit.</p>
+ <p class="note">Illustrative report UI. Production version calls your detection API and returns the real per-signal scores with an API-key signup CTA.</p>`;}
+
+const ids=["media", "sector"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

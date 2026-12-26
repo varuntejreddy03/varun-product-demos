@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aggroso - Build Scope Qualifier | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#be123c;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#be123c}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#be123c;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #be123c;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#be123c}
+</style></head><body><div class="wrap">
+<span class="badge">Built for Aggroso</span>
+<h1>Build Scope Qualifier</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your services page has no pricing, engagement model, timelines or case-study outcomes - only &#x27;Discuss a build&#x27; CTAs (and a visible &#x27;a AI-assisted workflow&#x27; typo). A buyer cannot self-qualify budget or scope before booking a call.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="wf">Workflow type</label><select id="wf"><option>Internal operations tool</option><option>Customer portal</option><option>Document-heavy workflow</option><option>AI-assisted workflow</option></select>
+<label for="users">Users</label><select id="users"><option>Just my team (&lt;10)</option><option>Department (10-100)</option><option>Customers / public</option></select>
+<label for="integrations">Integrations needed</label><select id="integrations"><option>None yet</option><option>1-2 (payments, WhatsApp, email)</option><option>3+ (CRM, ERP, APIs)</option></select>
+<label for="timeline">Timeline</label><select id="timeline"><option>MVP in 4-6 weeks</option><option>Full build in a quarter</option><option>Exploring, no date yet</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>Qualified leads with a first-release scope outline attached, and fewer unqualified discovery calls for your team.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+function render(v){
+ const effort=v.integrations.startsWith("3+")?"10-14 weeks":v.integrations.startsWith("1-2")?"6-10 weeks":"4-6 weeks";
+ return `<h3>First-release scope outline</h3><div class="card"><b>${v.wf}</b> for ${v.users.toLowerCase()}<br><span>Integrations: ${v.integrations} - Indicative first release: ${effort}</span>
+ <ul><li>Core workflow screens + roles/permissions</li><li>${v.integrations==="None yet"?"Manual import/export to start":"Integration layer with retry + audit log"}</li><li>Admin view + usage analytics from day one</li></ul></div>
+ <p><b>Next step:</b> this outline attaches to the enquiry, so the first call is about decisions, not discovery. Timeline noted: ${v.timeline}.</p>
+ <p class="note">Illustrative bands; production version calibrates to your real delivery data.</p>`;}
+
+const ids=["wf", "users", "integrations", "timeline"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

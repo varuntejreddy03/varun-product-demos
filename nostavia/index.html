@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nostavia Health - Module Picker (6 vs 8, Reconciled) | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#0e7490;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#0e7490}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#0e7490;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #0e7490;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#0e7490}
+</style></head><body><div class="wrap">
+<span class="badge">Built for Nostavia Health</span>
+<h1>Module Picker (6 vs 8, Reconciled)</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your corporate homepage contradicts itself: the platform section says &#x27;Six tightly-scoped intelligence modules&#x27; and lists 6, but pricing says Growth/Pro include &#x27;all 8 intelligence modules&#x27;. A buyer cannot tell what they are buying at the Rs 30K to Rs 1.25L/month upsell step.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="plan">Plan</label><select id="plan"><option>Starter - pick any 4 modules</option><option>Growth - all modules</option><option>Pro - all modules + white-label SDK</option></select>
+<label for="volume">Reports per month: <span class="val" id="volume-val">2000</span></label><input type="range" id="volume" min="100" max="20000" value="2000"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>One reconciled catalogue with a pick-4 Starter builder removes pricing confusion exactly where labs decide whether to upgrade.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+const modules=["Lab report decoding","Wearables normalisation","Health score engine","Risk flags & alerts","Doctor summary generator","White-label SDK"];
+function render(v){
+ const starter=v.plan.startsWith("Starter");
+ const price=starter?"Rs 30,000/mo":"Rs 1,25,000/mo";
+ return `<h3>${v.plan}</h3><div class="card"><b>${price}</b> - ${Number(v.volume).toLocaleString()} reports/month<br><span>Cost per report: Rs ${((starter?30000:125000)/v.volume).toFixed(1)}</span>
+ <ul>${modules.map((m,i)=>`<li>${starter&&i>=4?"○":"●"} ${m}${starter&&i>=4?" (add in Growth)":""}</li>`).join("")}</ul></div>
+ <p>${starter?"Pick any 4 above; the two greyed modules are the Growth upsell, shown explicitly instead of hidden in a footnote.":"All six published modules included - and if there really are 8, name the other two here so pricing matches the platform section."}</p>
+ <p class="note">Module names from your homepage; prices as published. The fix is one source of truth for the catalogue.</p>`;}
+
+const ids=["plan", "volume"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

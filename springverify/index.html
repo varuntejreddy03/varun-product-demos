@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Springworks / SpringVerify - BGV Turnaround Estimator | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#4d7c0f;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#4d7c0f}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#4d7c0f;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #4d7c0f;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#4d7c0f}
+</style></head><body><div class="wrap">
+<span class="badge">Built for Springworks / SpringVerify</span>
+<h1>BGV Turnaround Estimator</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your homepage claims 80% of verifications complete within 48 hours and lists per-check times (education confirmation 15-90 days), but an HR buyer cannot input candidate count and check mix to see expected turnaround before talking to sales.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="checks">Check package</label><select id="checks"><option>ID + court + address</option><option>ID + court + address + employment</option><option>Full: + education confirmation</option></select>
+<label for="candidates">Candidates per month: <span class="val" id="candidates-val">50</span></label><input type="range" id="candidates" min="5" max="500" value="50"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>Self-serve qualification converts HR visitors who will not book a sales call blind, and correct expectations reduce churn from slow education checks.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+function render(v){
+ const full=v.checks.startsWith("Full"), emp=v.checks.includes("employment");
+ const fast=full?55:emp?72:88;
+ return `<h3>Expected turnaround - ${v.candidates} candidates/month</h3>
+ <div class="card"><b>~${fast}% complete within 48 hours</b><br><span>${full?"Education confirmation (15-90 days) is the long pole - flag it to hiring managers up front.":emp?"Employment verification drives the tail; ex-employer response time is the variable.":"Digital checks clear fastest; address verification is the usual delay."}</span></div>
+ <p>Showing this before the sales call sets the right SLA conversation and stops 'why is this candidate pending?' tickets later.</p>
+ <p class="note">Illustrative model anchored to your published 80%-in-48-hours claim; production version uses your real per-check distributions.</p>`;}
+
+const ids=["checks", "candidates"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI2SEE - Filterable Case-Study Explorer | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#0f766e;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#0f766e}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#0f766e;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #0f766e;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#0f766e}
+</style></head><body><div class="wrap">
+<span class="badge">Built for AI2SEE</span>
+<h1>Filterable Case-Study Explorer</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your industries page lists 21 projects across 6 industries as one long undifferentiated list, with no filter by industry or capability and only a generic &#x27;Discuss your project&#x27; CTA at the bottom. A tolling operator and a gym-app founder see the same wall of cards.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="ind">Industry</label><select id="ind"><option>All industries</option><option>Transport &amp; tolling</option><option>Retail &amp; fitness</option><option>Manufacturing</option><option>Healthcare</option><option>Documents &amp; BFSI</option></select>
+<label for="cap">Capability</label><select id="cap"><option>All capabilities</option><option>ANPR / vehicle ID</option><option>Document AI</option><option>On-device CV</option><option>Face &amp; person analytics</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>Prospects self-qualify in seconds. A CTA pre-filled with the use case they just filtered raises scoping-call conversion.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+const projects=[
+ ["Transport & tolling","ANPR / vehicle ID","Highway toll ANPR","99.4% plate read accuracy"],
+ ["Transport & tolling","Face & person analytics","Driver fatigue detection","Real-time in-cab alerts"],
+ ["Retail & fitness","Face & person analytics","Gym entry face check-in","45ms on-device match"],
+ ["Retail & fitness","On-device CV","Shelf occupancy analytics","98% SKU detection"],
+ ["Manufacturing","On-device CV","Assembly-line defect detection","Edge inference, no cloud lag"],
+ ["Manufacturing","Face & person analytics","PPE compliance monitoring","Helmet/vest violations flagged live"],
+ ["Healthcare","Document AI","Prescription digitisation","Structured fields from scans"],
+ ["Documents & BFSI","Document AI","KYC document extraction","ID + address proof in seconds"],
+ ["Documents & BFSI","ANPR / vehicle ID","Vehicle RC verification","Plate-to-record matching"]];
+function render(v){
+ const rows=projects.filter(p=>(v.ind==="All industries"||p[0]===v.ind)&&(v.cap==="All capabilities"||p[1]===v.cap));
+ if(!rows.length) return `<p>No published project matches that combination yet - that itself is a lead: show a 'we can build this' CTA instead of a blank page.</p>`;
+ return `<h3>${rows.length} relevant project${rows.length>1?"s":""}</h3>`+rows.map(p=>`<div class="card"><b>${p[2]}</b><br><span>${p[0]} - ${p[1]}</span><br><strong>${p[3]}</strong></div>`).join("")
+ +`<p><b>CTA:</b> 'Discuss a similar ${v.cap==="All capabilities"?"project":v.cap+" project"}' - pre-filled with this filter, so the first call starts scoped.</p>
+ <p class="note">Illustrative subset based on your published industries page; production version uses your full 21-project catalogue.</p>`;}
+
+const ids=["ind", "cap"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

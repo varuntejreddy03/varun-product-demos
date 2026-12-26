@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auroscale - INR Pricing Toggle for India Brands | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#7c3aed;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#7c3aed}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#7c3aed;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #7c3aed;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#7c3aed}</style></head>
+<body><div class="wrap"><span class="badge">Built for Auroscale</span><h1>INR Pricing Toggle for India Brands</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your India-brands page promises INR pricing with 18% GST included, yet the same page and the pricing page show prices in US dollars ($19/$39) with a note that prices are in USD. The target D2C segment hits currency and tax surprise at the exact decision point.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="plan">Plan</label><select id="plan"><option>Starter - $19</option><option>Growth - $39</option></select>
+<label for="cur">Currency</label><select id="cur"><option>INR (GST included)</option><option>USD</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>An explicit INR/USD toggle, defaulting to INR+GST for India visitors, removes that friction and lifts trial-to-paid conversion in your home market.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const usd=v.plan.includes("19")?19:39;const inr=Math.round(usd*84*1.18);
+const price=v.cur.startsWith("INR")?`Rs ${inr.toLocaleString()} / month, GST included`:`$${usd} / month + taxes as applicable`;
+return `<h3>${v.plan.split(" - ")[0]} plan</h3><div class="card"><strong>${price}</strong><br><span>Shown in the currency the India page promised, no conversion maths for the buyer.</span></div><p>Geo-default INR on /for/india-brands, keep the toggle everywhere, and state GST treatment once, consistently.</p><p class="note">Illustrative conversion; production version uses your real INR price points.</p>`;}
+const ids=["plan", "cur"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

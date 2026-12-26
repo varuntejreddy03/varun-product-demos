@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TheMoonDevs - Project Complexity Quote Estimator | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#111827;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#111827}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#111827;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #111827;border-radius:8px;padding:14px 16px;margin:12px 0}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#111827}</style></head>
+<body><div class="wrap"><span class="badge">Built for TheMoonDevs</span><h1>Project Complexity Quote Estimator</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with TheMoonDevs.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your site publishes complexity-based pricing from $3,999 per project and explains the factors, but a visitor cannot turn their idea into a number without contacting you. Shortlisted applicants are even asked to build a small studio tool - this is that tool, pointed at revenue.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="screens">Screens / flows: <span class="val" id="screens-val">8</span></label><input type="range" id="screens" min="1" max="40" value="8">
+<label for="ai">AI features</label><select id="ai"><option>None</option><option>Chat / generation</option><option>Voice agent</option><option>Vision / media</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>An interactive estimator (screens, integrations, AI features) gives a ballpark range and captures the lead with scope attached, so first calls start qualified.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const base=3999+v.screens*220+(v.ai==='None'?0:v.ai==='Voice agent'?3500:1800);return `<h3>Estimated from $${base.toLocaleString()}</h3><div class=card><b>${v.screens} screens, AI: ${v.ai}</b><br>Ballpark only - final quote after a 20-minute scoping call. Your scope is attached to the lead.</div><p>Published pricing plus a calculator beats published pricing plus a contact form.</p>`;}
+const ids=["screens", "ai"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

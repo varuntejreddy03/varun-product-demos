@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Berry Virtual / MedVirtual - Staffing Cost Calculator | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#9333ea;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#9333ea}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#9333ea;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #9333ea;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#9333ea}
+</style></head><body><div class="wrap">
+<span class="badge">Built for Berry Virtual / MedVirtual</span>
+<h1>Staffing Cost Calculator</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your executive-assistant page repeats the identical &#x27;How Much Does a Virtual Executive Assistant Cost?&#x27; section twice back-to-back, and despite a flat &#x27;Starting at $10/hr&#x27; headline there is no way to price a specific role and hours combination.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="role">Role</label><select id="role"><option>Executive assistant</option><option>Medical virtual assistant</option><option>Customer support</option><option>Bookkeeping support</option></select>
+<label for="hours">Hours per week: <span class="val" id="hours-val">40</span></label><input type="range" id="hours" min="10" max="40" value="40">
+<label for="region">Region</label><select id="region"><option>Philippines</option><option>LATAM</option><option>India</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>Pricing transparency is the number-one conversion lever in staffing. A calculator captures qualified leads instead of &#x27;Talk to Our Team&#x27; bounces.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+function render(v){
+ const rate={"Philippines":10,"LATAM":12,"India":11}[v.region];
+ const monthly=Math.round(rate*v.hours*4.33);
+ const inhouse=Math.round(monthly*2.4);
+ return `<h3>${v.role} - ${v.region}, ${v.hours} hrs/week</h3>
+ <div class="card"><b>~$${monthly.toLocaleString()}/month</b> with Berry Virtual<br><span>Comparable in-house cost: ~$${inhouse.toLocaleString()}/month - saving ~$${(inhouse-monthly).toLocaleString()}/month</span></div>
+ <p>One calculator replaces the duplicated cost section and gives the sales team the visitor's role, hours and region before the first call.</p>
+ <p class="note">Illustrative rates anchored to your published $10/hr starting point; production version uses your real rate card.</p>`;}
+
+const ids=["role", "hours", "region"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

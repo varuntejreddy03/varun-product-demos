@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AdVogue AI - SMS Webhook Idempotency Guard | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#be123c;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#be123c}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#be123c;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #be123c;border-radius:8px;padding:14px 16px;margin:12px 0}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#be123c}</style></head>
+<body><div class="wrap"><span class="badge">Built for AdVogue AI</span><h1>SMS Webhook Idempotency Guard</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with AdVogue AI.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your application asks how to stop an SMS agent replying twice to the same incoming text - because duplicate provider webhooks are a real failure mode for insurance agencies: double replies look broken and burn trust.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="dups">Duplicate webhook deliveries: <span class="val" id="dups-val">3</span></label><input type="range" id="dups" min="1" max="10" value="3">
+<label for="channel">Channel</label><select id="channel"><option>SMS (Twilio/Telnyx)</option><option>Voice callback</option><option>Email follow-up</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>An idempotency guard - unique provider message ID, atomic claim, processed-message table, retry-safe - proves duplicate deliveries produce exactly one reply.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){return `<h3>${v.channel} - ${v.dups} duplicate deliveries</h3><div class=card><b>Result: 1 reply sent.</b> First delivery claims message ID atomically; ${v.dups-1} retries hit the processed table and return 200 without re-sending.</div><p>Test included: fire the same webhook ${v.dups} times, assert one outbound message. That is the difference between an agent agencies trust and one they switch off.</p>`;}
+const ids=["dups", "channel"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

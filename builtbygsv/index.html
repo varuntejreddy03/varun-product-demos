@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BuiltbyGSV - Productised MVP Scoping Flow | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#0f766e;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#0f766e}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#0f766e;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #0f766e;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#0f766e}</style></head>
+<body><div class="wrap"><span class="badge">Built for BuiltbyGSV</span><h1>Productised MVP Scoping Flow</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with BuiltbyGSV.</p>
+<div class="panel"><h2>What I noticed</h2><p>BuiltbyGSV is remote with no office and no Google Business Profile, so search traffic has no local proof and no productised entry offer - visitors must invent the first step.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="type">Project type</label><select id="type"><option>SaaS MVP</option><option>Billing/inventory system</option><option>Hospital/admission system</option></select>
+<label for="city">Your city</label><select id="city"><option>Hyderabad</option><option>Bengaluru</option><option>Remote / other</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>A paid MVP-scoping/audit flow with city proof pages converts search visitors into booked scoping calls, a repeatable top of funnel for a remote studio.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){return `<h3>${v.type} scoping - ${v.city}</h3><div class=card><b>Fixed-scope audit:</b> requirements, architecture, timeline and quote in 3 days. You own code and hosting.</div><p>A named, priced first step outsells 'contact us' for buyers comparing studios.</p>`;}
+const ids=["type", "city"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

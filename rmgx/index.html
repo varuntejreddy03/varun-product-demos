@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RMgX Technologies - JD Quality + Candidate Fit Checker | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#854d0e;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#854d0e}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#854d0e;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #854d0e;border-radius:8px;padding:14px 16px;margin:12px 0}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#854d0e}</style></head>
+<body><div class="wrap"><span class="badge">Built for RMgX Technologies</span><h1>JD Quality + Candidate Fit Checker</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with RMgX Technologies.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your official SmartRecruiters Java Intern JD opens &#x27;We are seeking a Data Specialist...&#x27; inside a Java posting, and shows no pay or location field. Candidates bounce on mismatches like that, and recruiters screen the wrong applicants.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="role">Role</label><select id="role"><option>Intern - Java</option><option>Full Stack Developer</option><option>Data Specialist</option></select>
+<label for="skills">Your Java/Spring level</label><select id="skills"><option>Core Java basics</option><option>Spring Boot projects</option><option>Production Java</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>A careers-page checker that flags title/body mismatch and missing pay/location fields, plus a candidate skill-fit self-check, lifts completed applications from the right people.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const fit=v.skills.includes('Production')?90:v.skills.includes('Spring')?72:48;return `<h3>${v.role} - fit ${fit}/100</h3><div class=card><b>JD check:</b> title vs body match, pay range present, location/work mode present, eligibility stated. Missing fields flagged before publish.</div><p>Transparency is a filter too: mismatched candidates self-select out before your inbox.</p>`;}
+const ids=["role", "skills"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChatFin - Synthetic Reconciliation Sandbox | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#1d4ed8;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#1d4ed8}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#1d4ed8;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #1d4ed8;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#1d4ed8}</style></head>
+<body><div class="wrap"><span class="badge">Built for ChatFin</span><h1>Synthetic Reconciliation Sandbox</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>ChatFin sells through a demo on the customer&#x27;s own ERP data, with no pricing and no way to see exception matching before that commitment. A controller who is not ready to connect an ERP has nothing to evaluate.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="vol">Transactions / month: <span class="val" id="vol-val">4000</span></label><input type="range" id="vol" min="500" max="20000" value="4000">
+<label for="exc">Exception rate %: <span class="val" id="exc-val">8</span></label><input type="range" id="exc" min="1" max="30" value="8"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>A synthetic-data sandbox shows the reconciliation and approval flow in two minutes, so demo requests arrive pre-qualified and the enterprise cycle shortens.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const exc=Math.round(v.vol*v.exc/100);const auto=v.vol-exc;const hrs=Math.round(exc*6/60);
+return `<h3>Sample close - ${v.vol.toLocaleString()} transactions</h3><div class="card"><b>${auto.toLocaleString()} auto-matched</b> with rule + evidence attached<br><b>${exc.toLocaleString()} exceptions</b> routed to owners with suggested matches<br><span>Manual review at ~6 min each: about ${hrs} hours, versus matching everything by hand.</span></div><p>Each exception shows source documents, the proposed match and an approval/audit trail - exactly what a controller checks in a first demo.</p><p class="note">Synthetic illustrative data. Production sandbox uses generated ledgers, never customer data, and ends with a book-a-demo CTA carrying these inputs.</p>`;}
+const ids=["vol", "exc"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

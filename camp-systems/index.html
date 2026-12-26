@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAMP Systems - AHM Readiness & Module Recommender | Demo by Varun Tej Reddy</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#1e40af;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#1e40af}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#1e40af;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #1e40af;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px} code{background:#e2e8f0;padding:2px 6px;border-radius:4px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#1e40af}
+</style></head><body><div class="wrap">
+<span class="badge">Built for CAMP Systems</span>
+<h1>AHM Readiness & Module Recommender</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your AHM page tells existing customers to &#x27;watch for an email invitation&#x27; during the platform transition, with only 2 FAQ questions and no self-serve way to check migration readiness or which of the MTX/EHM/IMS/FS modules a fleet needs.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="fleet">Fleet size</label><select id="fleet"><option>1-5 aircraft</option><option>6-25 aircraft</option><option>26+ aircraft</option></select>
+<label for="type">Operation</label><select id="type"><option>Business aviation</option><option>Helicopter</option><option>MRO / maintenance provider</option></select>
+<label for="current">Currently using</label><select id="current"><option>MTX only</option><option>EHM / engine health</option><option>IMS / inventory</option><option>None - new to CAMP</option></select><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>Less migration anxiety and churn during the transition, plus qualified expansion leads from fleets who self-identify their module gaps.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> -
+<a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> -
+<a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>
+
+function render(v){
+ const rec=v.current==="None - new to CAMP"?"Start with MTX (maintenance tracking), add EHM once engine data flows in."
+  :v.current==="MTX only"?"Migrate MTX to AHM first; EHM is your highest-value add-on."
+  :v.current.includes("EHM")?"Your engine data makes you an early AHM candidate - prioritise the invitation wave."
+  :"IMS on AHM unlocks parts forecasting against live maintenance due-lists.";
+ return `<h3>AHM readiness - ${v.fleet}, ${v.type}</h3><div class="card"><b>Recommendation:</b> ${rec}
+ <ul><li>Data check: aircraft records + due-list export</li><li>Users: maintenance control + DOM seats</li><li>Cutover: parallel run for one maintenance cycle</li></ul></div>
+ <p>Email capture at this step turns anxious existing customers into a segmented migration pipeline instead of support tickets.</p>
+ <p class="note">Illustrative flow based on your published AHM page; production version maps to your real module matrix.</p>`;}
+
+const ids=["fleet", "type", "current"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();
+</script></body></html>

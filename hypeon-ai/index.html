@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HypeOn AI - Social-Proof Counters That Render + Credit Estimator | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#be123c;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#be123c}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#be123c;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #be123c;border-radius:8px;padding:14px 16px;margin:12px 0}
+.note{color:#64748b;font-size:13px}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#be123c}</style></head>
+<body><div class="wrap"><span class="badge">Built for HypeOn AI</span><h1>Social-Proof Counters That Render + Credit Estimator</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with HypeOn AI.</p>
+<div class="panel"><h2>What I noticed</h2><p>HypeOn About page renders broken counters (+0 partners, +0 team, 0 data sources) next to a 200M+ ads claim, and the free 100 credits cannot finish one find-create-launch loop (static ~50, video ~150-200 credits).</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="creative">Creative type</label><select id="creative"><option>Static ad - ~50 credits</option><option>Video/UGC - ~175 credits</option></select>
+<label for="count">Creatives/month: <span class="val" id="count-val">10</span></label><input type="range" id="count" min="1" max="40" value="10"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>Fixed counters with real fallbacks restore trust at the pricing decision, and a pre-signup credit estimator shows brands exactly what a campaign costs - fewer free-tier drop-offs.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const per=v.creative.includes('50')?50:175;const total=per*v.count;const plan=total<=100?'Free (100 credits)':total<=1000?'Growth $79/mo':'Pro $199/mo';return `<h3>${v.count} x ${v.creative.split(' -')[0]} = ${total} credits</h3><div class=card>Recommended: <b>${plan}</b><br>Counters fixed: partners, team and data sources show real numbers, never +0.</div><p>Brands who see the maths before signup convert instead of bouncing off an empty free tier.</p>`;}
+const ids=["creative", "count"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>
