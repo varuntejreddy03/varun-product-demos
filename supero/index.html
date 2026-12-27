@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Supero - Database Capability Checker + Tenant-Isolation Test Harness | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#0f766e;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#0f766e}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#0f766e;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #0f766e;border-radius:8px;padding:14px 16px;margin:12px 0}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#0f766e}</style></head>
+<body><div class="wrap"><span class="badge">Built for Supero</span><h1>Database Capability Checker + Tenant-Isolation Test Harness</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with Supero.</p>
+<div class="panel"><h2>What I noticed</h2><p>Your homepage says bring your own database, no migration - but your own capability table shows MongoDB and Oracle are sync-only (no live read, no live write, ask us first) and SQL Server has no live write, while PostgreSQL/MySQL get full live access. A MongoDB team evaluating Supero hits that wall mid-trial, with no freshness or conflict guarantee shown for the sync path.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="db">Your database</label><select id="db"><option>MongoDB</option><option>Oracle</option><option>SQL Server</option><option>PostgreSQL</option><option>MySQL</option></select>
+<label for="tenants">Tenants in test: <span class="val" id="tenants-val">40</span></label><input type="range" id="tenants" min="2" max="200" value="40"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>A checker that shows exactly what live read/write/sync a team gets per database before signup, plus an adversarial tenant-isolation harness (cross-tenant read/write attempts, field-permission probes) run against the sync path, turns a silent limitation into a qualified, trusting evaluation.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const cap={'MongoDB':'Sync only - no live read/write. Freshness + conflict rules must be explicit.','Oracle':'Sync only - no live read/write.','SQL Server':'Live read + sync, no live write.','PostgreSQL':'Live read, live write, sync - full access.','MySQL':'Live read, live write, sync - full access.'}[v.db];const probes=v.tenants*6;return `<h3>${v.db}</h3><div class=card><b>Capability:</b> ${cap}</div><div class=card><b>Tenant-isolation harness:</b> ${probes} adversarial probes across ${v.tenants} tenants - cross-tenant reads, writes, field-permission bypass, stale-sync reads. Expected: 0 leaks, every denial logged with reasoning.</div><p>Show the limits before signup and prove isolation with tests - that is how a backend platform earns production trust.</p>`;}
+const ids=["db", "tenants"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>
