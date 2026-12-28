@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Neural City - Street-Infrastructure Scorecard with Confidence + Human Review Queue | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#166534;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#166534}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#166534;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #166534;border-radius:8px;padding:14px 16px;margin:12px 0}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#166534}</style></head>
+<body><div class="wrap"><span class="badge">Built for Neural City</span><h1>Street-Infrastructure Scorecard with Confidence + Human Review Queue</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with Neural City.</p>
+<div class="panel"><h2>What I noticed</h2><p>Neural City rates roads, footpaths and cleanliness from street imagery for government stakeholders, but the public ranking sits behind sign-in and no sample scorecard shows how a rating is derived or how confident the model is. Government buyers cannot defend a score they cannot explain.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="segment">Road segment type</label><select id="segment"><option>Arterial road</option><option>Residential street</option><option>Market street</option><option>Footpath stretch</option></select>
+<label for="confidence">Min confidence to auto-accept %: <span class="val" id="confidence-val">75</span></label><input type="range" id="confidence" min="50" max="95" value="75"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>A sample scorecard that shows each parameter score with model confidence, the evidence frame, and a human-review queue for low-confidence segments turns an AI rating into an auditable governance record.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const auto=Math.round((v.confidence-40)*1.4);const review=100-auto;return `<h3>${v.segment} — sample scorecard</h3><div class=card><b>Road surface:</b> 6.2/10 (conf 88%) &nbsp;|&nbsp; <b>Footpath encroachment:</b> 4.1/10 (conf 71%) &nbsp;|&nbsp; <b>Cleanliness:</b> 7.0/10 (conf 92%)</div><div class=card>At a ${v.confidence}% auto-accept threshold, <b>${auto}%</b> of segments publish automatically and <b>${review}%</b> go to human review with the evidence frame attached — no low-confidence score reaches a government dashboard unexplained.</div><p>Sample data only. Confidence + review queue is the difference between an AI demo and a system a city can act on.</p>`;}
+const ids=["segment", "confidence"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>

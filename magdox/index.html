@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magdox - Firmware Delta Risk Report — Public Sample Viewer | Demo by Varun Tej Reddy</title>
+<style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#f8fafc;color:#0f172a}
+.wrap{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+.badge{display:inline-block;background:#7c2d12;color:#fff;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600}
+h1{font-size:30px;margin:14px 0 6px} .sub{color:#475569;margin:0 0 24px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:20px;margin:16px 0}
+.panel h2{font-size:16px;margin:0 0 8px;color:#7c2d12}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+select,input[type=text]{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;box-sizing:border-box}
+input[type=range]{width:100%} .val{color:#7c2d12;font-weight:700}
+.card{background:#f1f5f9;border-left:4px solid #7c2d12;border-radius:8px;padding:14px 16px;margin:12px 0}
+footer{color:#64748b;font-size:14px;margin-top:28px} a{color:#7c2d12}</style></head>
+<body><div class="wrap"><span class="badge">Built for Magdox</span><h1>Firmware Delta Risk Report — Public Sample Viewer</h1>
+<p class="sub">A working prototype by Varun Tej Reddy - built after exploring your product, not a generic template. Independent demo, not affiliated with Magdox.</p>
+<div class="panel"><h2>What I noticed</h2><p>FDIE is invitation-only with no public sign-up and no sample report a device maker can inspect before booking a 30/45-minute demo. For a compliance-evidence product, the evidence itself is the sales proof — hiding it behind a call slows every tender-driven evaluation.</p></div>
+<div class="panel"><h2>Try the prototype</h2><label for="device">Sample device</label><select id="device"><option>IP camera</option><option>Router / gateway</option><option>Android OTA</option><option>Smart-home hub</option></select>
+<label for="releases">Releases compared: <span class="val" id="releases-val">4</span></label><input type="range" id="releases" min="2" max="12" value="4"><div id="out"></div></div>
+<div class="panel"><h2>Why it matters</h2><p>A public, clearly-labelled sample delta report (components added/removed, new CVEs by severity, secrets found, checks flipped pass/fail between releases) lets a prospect self-qualify in two minutes and arrive at the demo already convinced.</p></div>
+<footer>Varun Tej Reddy - Hyderabad - <a href="https://varuntej.in">varuntej.in</a> - <a href="https://github.com/varuntejreddy03">github.com/varuntejreddy03</a> - <a href="mailto:varuntejreddy03@gmail.com">varuntejreddy03@gmail.com</a></footer>
+</div><script>function render(v){const cves=v.releases*3+2;const crit=Math.max(1,Math.round(cves/6));return `<h3>${v.device} — sample delta across ${v.releases} releases</h3><div class=card><b>New known vulnerabilities:</b> ${cves} (${crit} critical) &nbsp;|&nbsp; <b>Secrets in image:</b> 2 flagged &nbsp;|&nbsp; <b>Security checks flipped to fail:</b> ${v.releases+1}</div><div class=card><b>Component delta:</b> busybox 1.36 to 1.37, openssl 3.0.8 to 3.0.13 (fixes 4 CVEs), new service: telnetd (regression — should not ship).</div><p>Sample data only, no real firmware. A report like this, public and indexable, is what a device maker forwards to their compliance head before any sales call.</p>`;}
+const ids=["device", "releases"];
+function update(){const v={};ids.forEach(id=>{const el=document.getElementById(id);v[id]=el.type==="range"?Number(el.value):el.value;
+const lab=document.getElementById(id+"-val");if(lab)lab.textContent=el.value;});
+document.getElementById("out").innerHTML=render(v);}
+ids.forEach(id=>{const el=document.getElementById(id);el.addEventListener("input",update);el.addEventListener("change",update);});
+update();</script></body></html>
